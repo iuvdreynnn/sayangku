@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Girl Day</title>
+<meta name="claude:search" content="Romantic web app 'My Girl Day' with 7 screens: a flower bouquet, a home page, a menu, a vinyl music player, a letter, a jar of reasons to love someone, and a polaroid camera roll. A mini music player stays on screen. Pink and burgundy look with 3D sticker-style illustrations; like a digital greeting card or interactive surprise gift.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Dancing+Script:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fdf1ea;--blush:#f7d6d6;--rose:#e9a3ab;--wine:#7b1e38;--wine2:#58112a;--ink:#4a2230;--paper:#fffaf3;
+--script:'Dancing Script',cursive;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--ink);background:radial-gradient(circle at 20% 10%,#f9d9d9,#e9b5bd 60%,#c98597);display:grid;place-items:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{position:relative;width:min(100vw,460px);height:min(100dvh,900px);overflow:hidden;background:linear-gradient(170deg,var(--cream),var(--blush) 75%);isolation:isolate}
+@media (min-width:520px){#app{border-radius:34px;box-shadow:0 30px 80px rgba(88,17,42,.35),0 0 0 8px rgba(255,255,255,.35)}}
+#hearts{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#hearts i{position:absolute;bottom:-40px;font-style:normal;color:var(--rose);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.55}90%{opacity:.35}100%{transform:translateY(-105vh) rotate(40deg);opacity:0}}
+.screen{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;padding:64px 22px 24px;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transform:translateY(16px) scale(.985);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
+.screen.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.screen.pad-mini{padding-bottom:96px}
+.back{position:absolute;top:16px;left:14px;z-index:5;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.7);backdrop-filter:blur(6px);font-weight:700;font-size:14px;color:var(--wine);box-shadow:0 2px 10px rgba(123,30,56,.15)}
+.title{font-family:var(--script);font-weight:700;color:var(--wine);font-size:clamp(38px,11vw,52px);line-height:1.05;text-align:center}
+.sub{font-family:var(--serif);font-style:italic;font-size:19px;text-align:center;color:var(--wine2);margin-top:6px}
+.btn{padding:14px 30px;border-radius:99px;background:linear-gradient(180deg,#9a2a49,var(--wine));color:#fff;font-weight:700;letter-spacing:.3px;box-shadow:0 8px 20px rgba(123,30,56,.35);transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:rgba(255,255,255,.75);color:var(--wine);box-shadow:0 4px 14px rgba(123,30,56,.18)}
+.ill{display:block;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 14px 14px rgba(88,17,42,.28))}
+.spacer{flex:1;min-height:14px}
+</style>
+
+<main id="app">
+  <div id="hearts" aria-hidden="true"></div>
+
+  <!-- 1. INTRO / BUKET -->
+  <style>
+  #intro{justify-content:center;gap:10px;padding-top:30px}
+  #bqBtn{display:block;width:min(66%,290px);margin:0 auto;align-self:center}
+  #intro .bq{width:100%;height:auto;animation:floaty 4.5s ease-in-out infinite;cursor:pointer}
+  #intro .hint{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--wine2);margin-bottom:8px}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+  </style>
+  <section class="screen" id="intro" aria-label="Intro">
+    <p class="hint">Hi, i have something for you…</p>
+    <button class="bq-btn" id="bqBtn" aria-label="Open the surprise"><img class="ill bq" src="assets/bouquet.webp" alt="Bouquet of pink and burgundy roses with a For You card"></button>
+    <h1 class="title" id="introTitle">For you, babyy</h1>
+    <div style="height:10px"></div>
+    <button class="btn" data-go="hero">Open your surprise, dd ♡</button>
+  </section>
+
+  <!-- 2. HERO -->
+  <style>
+  #hero{justify-content:center;text-align:center;gap:6px}
+  #hero .kicker{letter-spacing:6px;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--wine)}
+  #hero .big{font-family:var(--script);font-weight:700;font-size:clamp(64px,19vw,92px);line-height:.95;color:var(--wine);text-shadow:0 4px 0 rgba(255,255,255,.7)}
+  #hero .count{margin:18px 0 8px;padding:16px 26px;border-radius:22px;background:rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(123,30,56,.15)}
+  #hero .count b{display:block;font-family:var(--serif);font-size:54px;line-height:1;color:var(--wine)}
+  #hero .count span{font-size:14px;font-weight:600}
+  #hero .row{display:flex;align-items:center;justify-content:center;gap:0;margin-top:10px}
+  #hero .row img{width:76px;margin:0 -6px}
+  #hero .row img:nth-child(odd){transform:rotate(-8deg)}
+  #hero .row img:nth-child(even){transform:rotate(7deg) translateY(8px)}
+  </style>
+  <section class="screen" id="hero" aria-label="Home">
+    <button class="back" data-go="intro">‹ Back</button>
+    <div class="kicker">Special Day</div>
+    <div class="big">I'ts Our<br>Day</div>
+    <p class="sub" id="heroSub">A whole day for the most precious girl</p>
+    <div class="count" id="count"><b id="days">0</b><span id="daysLbl">days with you</span></div>
+    <button class="btn" data-go="menu">See everything ♡</button>
+    <div class="row" aria-hidden="true">
+      <img class="ill" src="assets/vinyl.webp" alt=""><img class="ill" src="assets/letter.webp" alt=""><img class="ill" src="assets/jar.webp" alt=""><img class="ill" src="assets/camera.webp" alt="">
+    </div>
+  </section>
+
+  <!-- 3. MENU -->
+  <style>
+  #menu .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:22px}
+  #menu .card{position:relative;aspect-ratio:1/1.08;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,236,236,.75));box-shadow:0 10px 26px rgba(123,30,56,.18);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 10px 12px;transition:transform .25s}
+  #menu .card:hover{transform:translateY(-4px) rotate(-1deg)}
+  #menu .card:active{transform:scale(.96)}
+  #menu .card img{height:62%;max-width:80%;object-fit:contain}
+  #menu .card strong{font-family:var(--serif);font-size:23px;color:var(--wine);line-height:1}
+  #menu .card small{font-size:12px;opacity:.75;margin-top:-4px}
+  </style>
+  <section class="screen pad-mini" id="menu" aria-label="Menu">
+    <button class="back" data-go="hero">‹ Home</button>
+    <h2 class="title">Choose something</h2>
+    <p class="sub">all of it made for you</p>
+    <div class="grid">
+      <button class="card" data-go="musik"><img class="ill" src="assets/vinyl.webp" alt=""><strong>Music</strong><small>songs for us</small></button>
+      <button class="card" data-go="surat"><img class="ill" src="assets/letter.webp" alt=""><strong>Letter</strong><small>words from the heart</small></button>
+      <button class="card" data-go="alasan"><img class="ill" src="assets/jar.webp" alt=""><strong>Reasons</strong><small>why I love you</small></button>
+      <button class="card" data-go="kamera"><img class="ill" src="assets/camera.webp" alt=""><strong>Camera</strong><small>our memories</small></button>
+    </div>
+    <div class="spacer"></div>
+    <img class="ill" src="assets/bouquet.webp" alt="" style="width:70px;margin-top:14px">
+  </section>
+
+  <!-- 4. MUSIK -->
+  <style>
+  #musik{gap:0}
+  #musik .disc{position:relative;width:min(60%,235px);margin:34px 0 8px}
+  #musik .disc img{width:100%;border-radius:50%;animation:spin 7s linear infinite;animation-play-state:paused}
+  #musik.playing .disc img{animation-play-state:running}
+  #musik .arm{position:absolute;right:-12%;top:26%;width:46%;height:8px;border-radius:8px;background:linear-gradient(90deg,#c9a9a0,#8c6b66);transform-origin:96% 50%;transform:rotate(58deg);transition:transform .8s cubic-bezier(.3,.9,.3,1);box-shadow:0 3px 6px rgba(0,0,0,.25)}
+  #musik .arm::after{content:"";position:absolute;left:-6px;top:-4px;width:16px;height:16px;border-radius:5px;background:var(--wine)}
+  #musik.playing .arm{transform:rotate(30deg)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #musik .now{font-family:var(--serif);font-weight:700;font-size:28px;color:var(--wine);text-align:center;line-height:1.1}
+  #musik .by{font-size:13px;opacity:.75;margin-top:3px}
+  #musik .bar{width:100%;height:8px;border-radius:8px;background:rgba(123,30,56,.15);margin:16px 0 6px;overflow:hidden;cursor:pointer}
+  #musik .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--wine));border-radius:8px}
+  #musik .time{display:flex;justify-content:space-between;width:100%;font-size:12px;opacity:.7}
+  #musik .ctl{display:flex;align-items:center;gap:18px;margin:8px 0 14px}
+  #musik .ctl button{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.8);color:var(--wine);font-size:20px;box-shadow:0 4px 12px rgba(123,30,56,.2)}
+  #musik .ctl .play{width:68px;height:68px;font-size:28px;background:linear-gradient(180deg,#9a2a49,var(--wine));color:#fff;box-shadow:0 8px 20px rgba(123,30,56,.4)}
+  #musik ul{list-style:none;padding:0;width:100%;display:grid;gap:8px}
+  #musik li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.65)}
+  #musik li.empty .n{background:transparent;border:2px dashed var(--rose);font-size:15px}
+  #musik .tip{font-size:12px;opacity:.7;text-align:center;margin-top:10px;max-width:300px}
+  #musik li.cur button{background:#fff;box-shadow:0 0 0 2px var(--rose)}
+  #musik li .n{width:26px;height:26px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--wine)}
+  #musik li b{display:block;font-size:15px}
+  #musik li small{opacity:.7;font-size:12px}
+  #musik .file{margin-top:12px;font-size:13px;font-weight:700;color:var(--wine);padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.7);cursor:pointer;display:inline-block}
+  #musik .file input{position:absolute;opacity:0;width:1px;height:1px}
+  </style>
+  <section class="screen" id="musik" aria-label="Music">
+    <button class="back" data-go="menu">‹ Menu</button>
+    <h2 class="title" style="font-size:40px">Songs for us</h2>
+    <div class="disc"><img src="assets/vinyl.webp" alt="Spinning vinyl record"><div class="arm" aria-hidden="true"></div></div>
+    <div class="now" id="mNow">—</div>
+    <div class="by" id="mBy">&nbsp;</div>
+    <div class="bar" id="mBar" role="progressbar" aria-label="Song progress"><i id="mFill"></i></div>
+    <div class="time"><span id="mCur">0:00</span><span id="mDur">0:00</span></div>
+    <div class="ctl">
+      <button id="mPrev" aria-label="Previous song">⏮</button>
+      <button class="play" id="mPlay" aria-label="Play or pause">▶</button>
+      <button id="mNext" aria-label="Next song">⏭</button>
+    </div>
+    <ul id="mList"></ul>
+    <p class="tip">Tap a song to play it.</p>
+    <input type="file" accept="audio/*" id="slotFile" hidden>
+    <label class="file">♪ Add your own song<input type="file" accept="audio/*" id="mFile"></label>
+    <div style="height:10px"></div>
+  </section>
+
+  <!-- 5. SURAT -->
+  <style>
+  #surat{justify-content:flex-start}
+  #surat .env{margin-top:14px;width:min(88%,380px);transition:transform .6s,opacity .5s;cursor:pointer;animation:floaty 5s ease-in-out infinite}
+  #surat .tap{font-family:var(--serif);font-style:italic;font-size:20px;margin-top:6px;color:var(--wine2)}
+  #surat.open .env,#surat.open .tap{opacity:0;transform:translateY(40px) scale(.8);pointer-events:none}
+  #paper{position:absolute;left:18px;right:18px;top:70px;bottom:92px;z-index:4;border-radius:10px 10px 22px 22px;background:repeating-linear-gradient(var(--paper) 0 33px,#ecd5cc 33px 34px);box-shadow:0 20px 50px rgba(88,17,42,.35);padding:22px 24px 18px;overflow-y:auto;background-attachment:local;transform:translateY(110%);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s;display:flex;flex-direction:column}
+  #surat.open #paper{transform:none;opacity:1}
+  #paper .heart{text-align:center;color:var(--wine);font-size:22px;line-height:34px}
+  #paper p{font-family:var(--script);font-size:23px;line-height:34px;margin-bottom:34px;color:var(--wine2);opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s}
+  #surat.open #paper p{opacity:1;transform:none}
+  #paper .close{align-self:center;margin-top:auto;flex:none}
+  #letterBody{flex:none;padding-bottom:6px}
+  </style>
+  <section class="screen pad-mini" id="surat" aria-label="Letter">
+    <button class="back" data-go="menu">‹ Menu</button>
+    <h2 class="title" style="font-size:40px">A little letter</h2>
+    <button id="envBtn" aria-label="Open the letter" style="display:contents"><img class="ill env" src="assets/letter.webp" alt="Envelope with a heart wax seal"></button>
+    <div class="tap">tap the envelope ✉</div>
+    <div id="paper" aria-live="polite">
+      <div class="heart">♡</div>
+      <div id="letterBody"></div>
+      <button class="btn ghost close" id="paperClose">Fold it back</button>
+    </div>
+  </section>
+
+  <!-- 6. ALASAN -->
+  <style>
+  #alasan{gap:0}
+  #alasan .jar{width:min(46%,190px);margin-top:12px;cursor:pointer;transform-origin:50% 90%}
+  #alasan .jar.shake{animation:wiggle .7s}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}35%{transform:rotate(8deg)}55%{transform:rotate(-6deg)}75%{transform:rotate(4deg)}}
+  #alasan .note{position:relative;width:100%;min-height:130px;margin:16px 0 12px;padding:22px 20px 18px;border-radius:6px 22px 6px 22px;background:var(--paper);box-shadow:0 10px 26px rgba(123,30,56,.2);text-align:center;transform:rotate(-1.5deg);transition:opacity .3s}
+  #alasan .note.pop{animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{from{transform:translateY(-70px) scale(.4) rotate(12deg);opacity:0}to{transform:rotate(-1.5deg);opacity:1}}
+  #alasan .note .no{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--rose);text-transform:uppercase}
+  #alasan .note p{font-family:var(--script);font-size:27px;line-height:1.25;color:var(--wine);margin-top:6px}
+  #alasan .meta{font-size:13px;font-weight:700;opacity:.75;margin-bottom:12px}
+  </style>
+  <section class="screen pad-mini" id="alasan" aria-label="Reasons">
+    <button class="back" data-go="menu">‹ Menu</button>
+    <h2 class="title" style="font-size:40px">Why I love you</h2>
+    <button id="jarBtn" aria-label="Pick a reason" style="display:contents"><img class="ill jar" id="jar" src="assets/jar.webp" alt="Jar full of rolled-up notes"></button>
+    <div class="note" id="note" aria-live="polite"><div class="no">tap the jar</div><p>There are so many reasons in here…</p></div>
+    <div class="meta" id="rMeta">0 of 0 reasons opened</div>
+    <button class="btn" id="rBtn">Pick a reason ♡</button>
+  </section>
+
+  <!-- 7. KAMERA / CAMERA ROLL -->
+  <style>
+  #kamera .cam{width:min(62%,250px);margin-top:6px;cursor:pointer}
+  #kamera .cam:active{transform:scale(.97)}
+  #flash{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;pointer-events:none}
+  #flash.go{animation:flash .6s}
+  @keyframes flash{0%{opacity:.95}100%{opacity:0}}
+  #kamera .roll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;width:calc(100% + 44px);margin:6px -22px 0;padding:18px 30px 24px;scrollbar-width:none}
+  #kamera .roll::-webkit-scrollbar{display:none}
+  .pola{flex:0 0 190px;min-width:0;scroll-snap-align:center;background:#fff;padding:10px 10px 12px;border-radius:4px;box-shadow:0 10px 24px rgba(88,17,42,.28)}
+  .pola:nth-child(odd){transform:rotate(-2.5deg)}.pola:nth-child(even){transform:rotate(2deg) translateY(6px)}
+  .pola .ph{aspect-ratio:4/5;border-radius:2px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+  .pola.dev .ph::after{content:"";position:absolute;inset:0;background:#2b1a1f;animation:develop 2.6s forwards}
+  @keyframes develop{to{opacity:0}}
+  .pola .cap{font-family:var(--script);font-size:20px;text-align:center;color:var(--wine2);margin-top:8px;line-height:1.1}
+  #kamera .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  #kamera .file{cursor:pointer;display:inline-block;position:relative}
+  #kamera .file input{position:absolute;opacity:0;width:1px;height:1px}
+  </style>
+  <section class="screen pad-mini" id="kamera" aria-label="Camera roll">
+    <button class="back" data-go="menu">‹ Menu</button>
+    <h2 class="title" style="font-size:40px">Camera roll</h2>
+    <button id="camBtn" aria-label="Take a photo" style="display:contents"><img class="ill cam" src="assets/camera.webp" alt="Pink instant camera with a sunset photo"></button>
+    <div class="roll" id="roll" tabindex="0" aria-label="Photo list"></div>
+    <div class="acts">
+      <button class="btn" id="snap">Snap ♡</button>
+      <label class="btn ghost file">+ Our photos<input type="file" accept="image/*" multiple id="pFile"></label>
+    </div>
+    <p class="sub" style="font-size:15px;margin-top:12px">swipe to see more memories</p>
+  </section>
+
+  <!-- MINI PLAYER -->
+  <style>
+  #mini{position:absolute;left:12px;right:12px;bottom:12px;z-index:8;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(88,17,42,.3);transform:translateY(190%);transition:transform .5s cubic-bezier(.2,.9,.3,1);cursor:pointer}
+  #mini.show{transform:none}
+  #mini .v{width:46px;height:46px;flex:none;border-radius:50%;animation:spin 5s linear infinite;animation-play-state:paused}
+  #mini.playing .v{animation-play-state:running}
+  #mini .t{flex:1;min-width:0}
+  #mini .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--wine)}
+  #mini .t small{font-size:12px;opacity:.7}
+  #mini .pb{width:44px;height:44px;border-radius:50%;background:var(--wine);color:#fff;font-size:16px;flex:none}
+  #mini .line{position:absolute;left:18px;right:18px;bottom:2px;height:3px;border-radius:3px;background:rgba(123,30,56,.12);overflow:hidden}
+  #mini .line i{display:block;height:100%;width:0;background:var(--rose)}
+  </style>
+  <div id="mini" role="button" tabindex="0" aria-label="Mini player, open the music page">
+    <img class="v" src="assets/vinyl.webp" alt="">
+    <div class="t"><b id="miniT">Nothing playing</b><small id="miniS">tap ▶ to play</small></div>
+    <button class="pb" id="miniPlay" aria-label="Play or pause">▶</button>
+    <div class="line"><i id="miniFill"></i></div>
+  </div>
+  <div id="flash"></div>
+</main>
+
+<script>
+/* ============ CONTENT — edit the text here ============ */
+const CONTENT = {
+  // TODO: replace with her nickname
+  name: 'babyy',
+  // TODO: replace with your anniversary date (YYYY-MM-DD); use '' to hide the day counter
+  since: '2026-11-20',
+  // TODO: replace with your own letter. One item = one paragraph.
+  letter: [
+     'To my pretty girl, my favorite person,',
+  'Happy first mensiv, baby!! I honestly don’t know how to explain how happy I am to have you around. It’s only been a month, but I already love having you as part of my everyday life.',
+  'Thank you for being you, dd. Thank you for all the little things, the random talks, the silly moments, and everything in between. I hope you know that I appreciate you more than I probably show.',
+  'I know we still have a lot to figure out about each other, but that’s okay. I wanna keep getting to know you, making memories with you, and experiencing all the little things together.',
+  'I hope we never run out of things to talk about, reasons to laugh, or reasons to choose each other. And please don’t forget that you have someone who loves you very, very much.',
+  'Anyway, I’m really happy it’s you, sayang. Here’s to our first month and many more to come.',
+  'Love you lots, baby. Mwahh ♡'
+  ],
+  // TODO: replace with your own reasons
+  reasons: [
+    'I love it when you call me sayang. I could never get tired of it.',
+  'I love being your girlfriend, your wife, and your girl.',
+  'I love knowing that I’m yours and you’re mine.',
+  'I love your voice. I could listen to you talk all day, baby.',
+  'I love the way you talk, even when it’s about the most random things.',
+  'I love your laugh, your little habits, and all the things that make you, you.',
+  'I love every little part of your personality, even the ones you might not notice.',
+  'I love how I can be completely myself around you.',
+  'I love getting to know you more every day, and I hope I never stop.',
+  'I don’t need a special reason to love you. I just do, because you’re you. ♡'
+  ],
+  // TODO: replace captions. Add more real photos with the "+ Our photos" button, or put files in assets/photos/ and list them here.
+  photos: [
+    { caption: 'My cute puppyy ♡',          img: 'assets/photos/p1.webp', pos: '45% 35%' },
+    { caption: 'Bocil aku? nyimuppp',            img: 'assets/photos/p2.webp', pos: '35% 40%' },
+    { caption: 'WOW! HOwTT MOMMYYY??!!',            img: 'assets/photos/p3.webp', pos: '50% 38%' },
+    { caption: 'I love dd red hair era',          img: 'assets/photos/p4.webp', pos: '50% 30%' },
+    { caption: 'That face I love, mwahhh',      img: 'assets/photos/p5.webp', pos: '50% 25%' }
+  ],
+  snapCaptions: ['Smiling again ♡','Little moment','Worth remembering','With you','A sweet day'],
+  // Playlist: each song has an audio file (src). A song WITHOUT src becomes a "+" slot where you can attach a file from your device.
+  songs: [
+    { title: 'Anyone', by: 'Justin Bieber', album: 'Justice', dur: '4:04', src: 'audio/anyone.mp3' },
+    { title: 'One Only', by: 'Pamungkas', album: 'Single', dur: '4:18', src: 'audio/one-only.mp3' },
+    { title: 'Dekat Di Hati', by: 'RAN', album: 'Hari Baru', dur: '4:28', src: 'audio/dekat-di-hati.mp3' }
+  ]
+};
+</script>
+
+<script>
+/* ============ MUSIC PLAYER (plays the audio files listed in CONTENT.songs) ============ */
+const Player=(()=>{
+  const tracks=(CONTENT.songs||[]).map(s=>{
+    const o={type:s.src?'file':'slot',title:s.title,by:s.by+' · '+s.album,dur:s.dur,el:null};
+    if(s.src){o.el=new Audio(s.src);o.el.preload='metadata';o.el.onended=()=>{if(audio===o.el)nextTrack()}}
+    return o;
+  });
+  let idx=0,playing=false,started=false,audio=null,needFile=null;
+  const listeners=[];
+  const emit=()=>listeners.forEach(f=>f());
+  function startTrack(i){
+    if(audio)audio.pause();
+    if(tracks[i].type==='slot'){idx=i;playing=false;emit();needFile&&needFile(i);return}
+    idx=i;started=true;audio=tracks[i].el;audio.currentTime=0;audio.play().catch(()=>{});playing=true;emit();
+  }
+  function pause(){if(audio)audio.pause();playing=false;emit()}
+  function resume(){
+    if(tracks[idx].type==='slot'){needFile&&needFile(idx);return}
+    if(!started||!audio){startTrack(idx);return}
+    audio.play().catch(()=>{});playing=true;emit();
+  }
+  const playable=j=>tracks[j].type!=='slot';
+  function nextTrack(){for(let k=1;k<=tracks.length;k++){const j=(idx+k)%tracks.length;if(playable(j)){startTrack(j);return}}}
+  function prevTrack(){for(let k=1;k<=tracks.length;k++){const j=(idx-k+tracks.length*2)%tracks.length;if(playable(j)){startTrack(j);return}}}
+  function attach(i,file,autoplay){
+    const tr=tracks[i];
+    if(tr.el){try{tr.el.pause();URL.revokeObjectURL(tr.el.src)}catch(e){}}
+    const el=new Audio(URL.createObjectURL(file));el.preload='metadata';
+    el.onended=()=>{if(audio===el)nextTrack()};
+    tr.type='file';tr.el=el;
+    if(autoplay)startTrack(i);else emit();
+  }
+  return {
+    tracks,attach,setNeed(f){needFile=f},
+    get idx(){return idx},get playing(){return playing},get started(){return started},
+    toggle(){playing?pause():resume()},
+    select(i){startTrack(i)},
+    next:nextTrack,prev:prevTrack,
+    progress(){
+      const tr=tracks[idx];
+      if(!tr||tr.type==='slot'||!tr.el)return {cur:0,dur:0,frac:0};
+      const d=tr.el.duration||0;return {cur:tr.el.currentTime||0,dur:d,frac:d?tr.el.currentTime/d:0};
+    },
+    seek(f){const tr=tracks[idx];if(tr.type==='file'&&tr.el.duration){tr.el.currentTime=f*tr.el.duration}},
+    addFile(file){
+      tracks.push({type:'file',title:file.name.replace(/\.[^.]+$/,''),by:'Your own song',el:null});
+      attach(tracks.length-1,file,true);
+    },
+    onchange(f){listeners.push(f)}
+  };
+})();
+</script>
+
+<script>
+/* ============ NAVIGATION ============ */
+const SCREENS=['intro','hero','menu','musik','surat','alasan','kamera'];
+const $=s=>document.querySelector(s);
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let current=null;
+function show(name){
+  if(!SCREENS.includes(name))name='intro';
+  current=name;
+  SCREENS.forEach(s=>{const el=document.getElementById(s);const on=s===name;el.classList.toggle('on',on);el.inert=!on;el.setAttribute('aria-hidden',on?'false':'true')});
+  const el=document.getElementById(name);el.scrollTop=0;
+  updateMini();
+  if(name!=='surat')closeLetter();
+}
+function go(name){ if(location.hash.slice(1)===name){show(name)} else {location.hash=name} }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ============ DECOR: floating hearts ============ */
+(()=>{const h=$('#hearts');for(let i=0;i<14;i++){const s=document.createElement('i');s.textContent=i%3?'♥':'♡';s.style.left=(Math.random()*96)+'%';s.style.fontSize=(12+Math.random()*20)+'px';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';h.appendChild(s)}})();
+
+/* ============ INTRO & HERO ============ */
+$('#introTitle').textContent='For you, '+CONTENT.name;
+$('#bqBtn').addEventListener('click',()=>go('hero'));
+(()=>{
+  const c=$('#count');
+  const d=CONTENT.since?new Date(CONTENT.since+'T00:00:00'):null;
+  if(!d||isNaN(d)||d>new Date()){c.style.display='none';return}
+  const n=Math.floor((Date.now()-d.getTime())/864e5);
+  $('#days').textContent=n.toLocaleString('en-US');
+})();
+
+/* ============ MUSIC + MINI PLAYER ============ */
+const mini=$('#mini'),musik=$('#musik');
+function renderList(){
+  $('#mList').innerHTML=Player.tracks.map((t,i)=>{const empty=t.type==='slot';
+    const ic=empty?'+':(i===Player.idx&&Player.playing?'♪':i+1);
+    return `<li class="${i===Player.idx?'cur':''}${empty?' empty':''}"><button data-i="${i}"><span class="n">${ic}</span><span><b>${t.title.replace(/</g,'&lt;')}</b><small>${t.by.replace(/</g,'&lt;')}${empty?' · tap to add your audio file':(t.dur?' · '+t.dur:'')}</small></span></button></li>`}).join('');
+}
+function updateMini(){
+  const tr=Player.tracks[Player.idx];
+  mini.classList.toggle('show',current!=='intro'&&current!=='hero'&&current!=='musik');
+  mini.classList.toggle('playing',Player.playing);
+  $('#miniT').textContent=Player.started?tr.title:'Nothing playing';
+  $('#miniS').textContent=Player.started?(Player.playing?'now playing':'paused'):'tap ▶ to play';
+  $('#miniPlay').textContent=Player.playing?'❚❚':'▶';
+}
+function updateMusik(){
+  const tr=Player.tracks[Player.idx];
+  musik.classList.toggle('playing',Player.playing);
+  $('#mNow').textContent=tr.title;$('#mBy').textContent=tr.by;
+  $('#mPlay').textContent=Player.playing?'❚❚':'▶';
+  renderList();updateMini();
+}
+Player.onchange(updateMusik);
+$('#mPlay').addEventListener('click',()=>Player.toggle());
+$('#mNext').addEventListener('click',()=>Player.next());
+$('#mPrev').addEventListener('click',()=>Player.prev());
+$('#mList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)Player.select(+b.dataset.i)});
+/* attach audio files to the playlist slots (kept in this browser with IndexedDB when available) */
+let pendingSlot=-1;
+const DB={
+  open(){return new Promise((res,rej)=>{const r=indexedDB.open('mygirlday',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+  async put(k,v){const d=await this.open();return new Promise((res,rej)=>{const tx=d.transaction('audio','readwrite');tx.objectStore('audio').put(v,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})},
+  async all(){const d=await this.open();return new Promise((res,rej)=>{const out=[];const rq=d.transaction('audio').objectStore('audio').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){out.push([c.key,c.value]);c.continue()}else res(out)};rq.onerror=()=>rej(rq.error)})}
+};
+Player.setNeed(i=>{pendingSlot=i;$('#slotFile').click()});
+$('#slotFile').addEventListener('change',e=>{
+  const f=e.target.files[0];e.target.value='';
+  if(!f||pendingSlot<0)return;
+  Player.attach(pendingSlot,f,true);
+  try{DB.put(Player.tracks[pendingSlot].title,f).catch(()=>{})}catch(err){}
+});
+(async()=>{try{for(const [k,blob] of await DB.all()){const i=Player.tracks.findIndex(t=>t.title===k&&t.type==='slot');if(i>=0)Player.attach(i,blob,false)}}catch(e){}})();
+$('#mFile').addEventListener('change',e=>{const f=e.target.files[0];if(f){Player.addFile(f)}e.target.value=''});
+$('#mBar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();Player.seek((e.clientX-r.left)/r.width)});
+$('#miniPlay').addEventListener('click',e=>{e.stopPropagation();Player.toggle()});
+mini.addEventListener('click',()=>go('musik'));
+mini.addEventListener('keydown',e=>{if(e.key==='Enter'){go('musik')}});
+setInterval(()=>{
+  const p=Player.progress();
+  $('#mFill').style.width=(p.frac*100)+'%';$('#miniFill').style.width=(p.frac*100)+'%';
+  $('#mCur').textContent=fmt(p.cur);$('#mDur').textContent=fmt(p.dur);
+},250);
+updateMusik();
+
+/* ============ LETTER ============ */
+const surat=$('#surat');
+$('#letterBody').innerHTML=CONTENT.letter.map((t,i)=>`<p style="transition-delay:${.45+i*.35}s">${t.replace(/</g,'&lt;')}</p>`).join('');
+function closeLetter(){surat.classList.remove('open')}
+$('#envBtn').addEventListener('click',()=>surat.classList.add('open'));
+$('#paperClose').addEventListener('click',closeLetter);
+
+/* ============ REASONS ============ */
+let deck=[],seen=0;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function drawReason(){
+  if(!deck.length){deck=shuffle(CONTENT.reasons);seen=0}
+  const r=deck.pop();seen++;
+  const jar=$('#jar'),note=$('#note');
+  jar.classList.remove('shake');void jar.offsetWidth;jar.classList.add('shake');
+  note.classList.remove('pop');void note.offsetWidth;
+  note.innerHTML='<div class="no">Reason #'+seen+'</div><p></p>';note.querySelector('p').textContent=r;
+  note.classList.add('pop');
+  $('#rMeta').textContent=seen+' of '+CONTENT.reasons.length+' reasons opened';
+  $('#rBtn').textContent=deck.length?'Pick another ♡':'Start over ♡';
+}
+$('#jarBtn').addEventListener('click',drawReason);$('#rBtn').addEventListener('click',drawReason);
+$('#rMeta').textContent='0 of '+CONTENT.reasons.length+' reasons opened';
+
+/* ============ CAMERA ROLL ============ */
+const roll=$('#roll');
+function addPola(style,caption,dev){
+  const d=document.createElement('div');d.className='pola'+(dev?' dev':'');
+  d.innerHTML='<div class="ph"></div><div class="cap"></div>';
+  d.querySelector('.ph').style.background=style;
+  d.querySelector('.cap').textContent=caption;
+  roll.appendChild(d);
+  d.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+}
+CONTENT.photos.forEach(p=>addPola(p.img?`url("${p.img}") ${p.pos||'center'}/cover no-repeat`:p.grad,p.caption,false));
+roll.scrollLeft=0;
+let snapN=0;
+const hues=[[18,330,290],[28,345,300],[10,320,280]];
+function snap(){
+  const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  const h=hues[snapN%hues.length];
+  const g=`linear-gradient(${150+snapN*17}deg,hsl(${h[0]} 90% 78%),hsl(${h[1]} 55% 62%) 55%,hsl(${h[2]} 38% 32%))`;
+  addPola(g,CONTENT.snapCaptions[snapN%CONTENT.snapCaptions.length],true);snapN++;
+}
+$('#camBtn').addEventListener('click',snap);$('#snap').addEventListener('click',snap);
+$('#pFile').addEventListener('change',e=>{
+  [...e.target.files].forEach(f=>{const u=URL.createObjectURL(f);addPola(`url("${u}") center/cover`,'Us ♡',true)});
+  e.target.value='';
+});
+
+/* ============ START ============ */
+show(location.hash.slice(1)||'intro');
+</script>
+</body>
+</html>
